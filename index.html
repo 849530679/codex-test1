@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="林远的个人博客，记录工程实践、阅读札记和城市观察。"
+    />
+    <title>林远的个人博客</title>
+    <style>
+      :root {
+        --canvas: #f4efe6;
+        --ink: #1f2723;
+        --muted: #5e6a61;
+        --accent: #b44d2f;
+        --accent-2: #255f68;
+        --panel: #fffaf1;
+        --line: rgba(31, 39, 35, 0.16);
+        --shadow: 0 18px 50px rgba(58, 48, 36, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          linear-gradient(90deg, rgba(37, 95, 104, 0.08) 1px, transparent 1px),
+          linear-gradient(180deg, rgba(180, 77, 47, 0.07) 1px, transparent 1px),
+          var(--canvas);
+        background-size: 72px 72px;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      #personal-blog-root {
+        width: 100%;
+        min-height: 100vh;
+        overflow: hidden;
+      }
+
+      .page-shell {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 28px 0 52px;
+      }
+
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding-bottom: 28px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border: 1px solid var(--ink);
+        border-radius: 50%;
+        background: var(--panel);
+        color: var(--accent);
+        font-family: Fraunces, Georgia, serif;
+        font-size: 24px;
+        box-shadow: 4px 4px 0 var(--accent-2);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .nav a {
+        border-radius: 999px;
+        padding: 9px 13px;
+      }
+
+      .nav a:hover,
+      .nav a:focus-visible {
+        background: rgba(255, 250, 241, 0.9);
+        color: var(--ink);
+        outline: 2px solid transparent;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.03fr) minmax(320px, 0.72fr);
+        gap: clamp(28px, 5vw, 68px);
+        align-items: center;
+        min-height: 620px;
+        padding: 32px 0 56px;
+        border-top: 1px solid var(--line);
+      }
+
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 22px;
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .kicker::before {
+        content: "";
+        width: 46px;
+        height: 2px;
+        background: var(--accent);
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: Fraunces, Georgia, serif;
+        line-height: 0.98;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        max-width: 760px;
+        font-size: clamp(58px, 9vw, 118px);
+        font-weight: 900;
+      }
+
+      .hero-copy {
+        max-width: 660px;
+        margin: 28px 0 0;
+        color: var(--muted);
+        font-size: clamp(19px, 2vw, 24px);
+        font-weight: 400;
+        line-height: 1.72;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 34px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--ink);
+        border-radius: 999px;
+        padding: 0 20px;
+        font-weight: 800;
+        box-shadow: 4px 4px 0 rgba(31, 39, 35, 0.18);
+        transition:
+          transform 160ms ease,
+          box-shadow 160ms ease;
+      }
+
+      .button:hover,
+      .button:focus-visible {
+        transform: translateY(-2px);
+        box-shadow: 6px 6px 0 rgba(31, 39, 35, 0.2);
+        outline: 2px solid transparent;
+      }
+
+      .button.primary {
+        background: var(--ink);
+        color: var(--panel);
+      }
+
+      .button.secondary {
+        background: var(--panel);
+        color: var(--ink);
+      }
+
+      .portrait {
+        position: relative;
+        isolation: isolate;
+      }
+
+      .portrait::before {
+        position: absolute;
+        inset: 26px -18px -18px 22px;
+        z-index: -1;
+        border: 1px solid var(--accent-2);
+        border-radius: 6px;
+        content: "";
+      }
+
+      .portrait img {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        border: 1px solid var(--ink);
+        border-radius: 6px;
+        object-fit: cover;
+        box-shadow: var(--shadow);
+      }
+
+      .portrait-note {
+        position: absolute;
+        right: -12px;
+        bottom: 24px;
+        width: min(260px, 70%);
+        border: 1px solid var(--ink);
+        border-radius: 6px;
+        background: var(--panel);
+        padding: 16px 18px;
+        box-shadow: 5px 5px 0 var(--accent);
+        font-size: 15px;
+        font-weight: 800;
+        line-height: 1.5;
+      }
+
+      .section {
+        padding: 54px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 24px;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(38px, 5vw, 62px);
+      }
+
+      .section-heading p {
+        max-width: 460px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.7;
+      }
+
+      .featured-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 18px;
+      }
+
+      .post {
+        display: grid;
+        gap: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 250, 241, 0.72);
+        padding: 24px;
+      }
+
+      .post.large {
+        min-height: 430px;
+        align-content: space-between;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+      }
+
+      .post-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        color: var(--accent-2);
+        font-size: 13px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .post h3 {
+        font-size: clamp(30px, 4vw, 52px);
+        line-height: 1.02;
+      }
+
+      .post:not(.large) h3 {
+        font-size: clamp(24px, 3vw, 34px);
+      }
+
+      .post p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.72;
+      }
+
+      .post-link {
+        width: fit-content;
+        border-bottom: 2px solid var(--accent);
+        color: var(--ink);
+        font-weight: 900;
+      }
+
+      .side-posts {
+        display: grid;
+        gap: 18px;
+      }
+
+      .notes {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .note {
+        border-left: 3px solid var(--accent);
+        background: rgba(255, 250, 241, 0.58);
+        padding: 4px 0 4px 18px;
+      }
+
+      .note time {
+        color: var(--accent-2);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .note p {
+        margin: 10px 0 0;
+        color: var(--ink);
+        font-size: 18px;
+        line-height: 1.68;
+      }
+
+      .about-band {
+        display: grid;
+        grid-template-columns: 0.7fr 1fr;
+        gap: 32px;
+        align-items: start;
+        border: 1px solid var(--ink);
+        border-radius: 8px;
+        background: var(--accent-2);
+        color: var(--panel);
+        padding: clamp(26px, 5vw, 46px);
+      }
+
+      .about-band h2 {
+        font-size: clamp(36px, 5vw, 58px);
+      }
+
+      .about-band p {
+        margin: 0;
+        color: rgba(255, 250, 241, 0.82);
+        font-size: 19px;
+        line-height: 1.76;
+      }
+
+      .subscribe {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 24px;
+        align-items: center;
+        border-top: 1px solid var(--line);
+        padding-top: 42px;
+      }
+
+      .subscribe h2 {
+        font-size: clamp(34px, 4vw, 54px);
+      }
+
+      .subscribe p {
+        max-width: 620px;
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.68;
+      }
+
+      .site-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 18px;
+        border-top: 1px solid var(--line);
+        padding-top: 26px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .ambient-mark {
+        position: fixed;
+        right: 4vw;
+        top: 18vh;
+        z-index: -1;
+        color: rgba(180, 77, 47, 0.11);
+        font-family: Fraunces, Georgia, serif;
+        font-size: clamp(120px, 18vw, 260px);
+        font-weight: 900;
+        line-height: 1;
+        pointer-events: none;
+      }
+
+      @media (max-width: 860px) {
+        .page-shell {
+          width: min(100% - 28px, 680px);
+          padding-top: 20px;
+        }
+
+        .site-header,
+        .section-heading,
+        .subscribe {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .nav {
+          width: 100%;
+          overflow-x: auto;
+          padding-bottom: 4px;
+        }
+
+        .hero,
+        .featured-grid,
+        .about-band {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          min-height: auto;
+          padding-top: 24px;
+        }
+
+        .portrait {
+          max-width: 460px;
+        }
+
+        .notes {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 520px) {
+        h1 {
+          font-size: 52px;
+        }
+
+        .hero-actions {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .button {
+          width: 100%;
+        }
+
+        .portrait-note {
+          position: static;
+          width: auto;
+          margin-top: 14px;
+        }
+
+        .post,
+        .post.large {
+          padding: 20px;
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .hero-text,
+        .portrait,
+        .section,
+        .about-band,
+        .subscribe {
+          animation: rise-in 680ms ease both;
+        }
+
+        .portrait {
+          animation-delay: 120ms;
+        }
+
+        .ambient-mark {
+          animation: slow-drift 10s ease-in-out infinite alternate;
+        }
+      }
+
+      @keyframes rise-in {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slow-drift {
+        from {
+          transform: translate3d(0, 0, 0) rotate(-2deg);
+        }
+
+        to {
+          transform: translate3d(-18px, 16px, 0) rotate(2deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main
+      id="personal-blog-root"
+      data-composition-id="personal-blog"
+      data-start="0"
+      data-duration="12"
+      data-width="1440"
+      data-height="1600"
+    >
+      <div class="ambient-mark" data-layout-ignore>LY</div>
+      <div class="page-shell">
+        <header class="site-header" aria-label="站点导航">
+          <a class="brand" href="#top" aria-label="林远的个人博客首页">
+            <span class="brand-mark">林</span>
+            <span>林远的个人博客</span>
+          </a>
+          <nav class="nav" aria-label="主要栏目">
+            <a href="#essays">文章</a>
+            <a href="#notes">札记</a>
+            <a href="#about">关于</a>
+            <a href="#subscribe">订阅</a>
+          </nav>
+        </header>
+
+        <section id="top" class="hero" aria-labelledby="hero-title">
+          <div class="hero-text">
+            <p class="kicker">Build slowly, write honestly</p>
+            <h1 id="hero-title">在代码、书页和城市之间记录生活。</h1>
+            <p class="hero-copy">
+              我是林远，一名喜欢把复杂问题拆开重组的产品工程师。这里写工程实践、阅读笔记、独立项目，也写那些走路时突然冒出来的想法。
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#essays">阅读最新文章</a>
+              <a class="button secondary" href="#about">了解作者</a>
+            </div>
+          </div>
+
+          <figure class="portrait" aria-label="书桌、笔记本和咖啡的照片">
+            <img
+              src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=82"
+              alt="一张有笔记本电脑、手写笔记和咖啡的工作桌照片"
+              crossorigin="anonymous"
+            />
+            <figcaption class="portrait-note">
+              每周更新一篇长文，偶尔补上一页短札。
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="essays" class="section" aria-labelledby="essays-title">
+          <div class="section-heading">
+            <h2 id="essays-title">最新文章</h2>
+            <p>
+              文章会尽量写得可复用：有上下文、有判断，也有踩坑之后留下的路标。
+            </p>
+          </div>
+
+          <div class="featured-grid">
+            <article class="post large">
+              <div>
+                <div class="post-meta">
+                  <span>工程笔记</span>
+                  <time datetime="2026-05-16">2026.05.16</time>
+                </div>
+                <h3>把重构做小：一次只移动一个确定的边界</h3>
+              </div>
+              <p>
+                真正让重构变轻的，不是一次性设计出完美抽象，而是找到系统里最稳定的约束，让每一步都能被测试、被回滚、被理解。
+              </p>
+              <a class="post-link" href="#" aria-label="阅读文章：把重构做小">继续阅读</a>
+            </article>
+
+            <div class="side-posts">
+              <article class="post">
+                <div class="post-meta">
+                  <span>阅读札记</span>
+                  <time datetime="2026-05-09">2026.05.09</time>
+                </div>
+                <h3>读《系统之美》：反馈回路比目标更诚实</h3>
+                <p>
+                  当一个系统的行为总是偏离口号，先不要急着修口号，去看它真正奖励了什么。
+                </p>
+                <a class="post-link" href="#">继续阅读</a>
+              </article>
+
+              <article class="post">
+                <div class="post-meta">
+                  <span>独立项目</span>
+                  <time datetime="2026-04-28">2026.04.28</time>
+                </div>
+                <h3>为自己的工具箱写一份变更日志</h3>
+                <p>
+                  工具越私人，越需要留下选择的理由。未来的自己通常比同事更像新读者。
+                </p>
+                <a class="post-link" href="#">继续阅读</a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="notes" class="section" aria-labelledby="notes-title">
+          <div class="section-heading">
+            <h2 id="notes-title">近期札记</h2>
+            <p>短一点，松一点，保留想法刚出现时的边缘。</p>
+          </div>
+
+          <div class="notes">
+            <article class="note">
+              <time datetime="2026-05-14">05.14</time>
+              <p>好的仪表盘不是显示更多数字，而是减少误判的空间。</p>
+            </article>
+            <article class="note">
+              <time datetime="2026-05-07">05.07</time>
+              <p>写作像调试：你以为在修句子，其实在修模型。</p>
+            </article>
+            <article class="note">
+              <time datetime="2026-04-30">04.30</time>
+              <p>城市里的安静不是没有声音，而是声音之间有距离。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="about" class="section" aria-labelledby="about-title">
+          <div class="about-band">
+            <h2 id="about-title">关于林远</h2>
+            <p>
+              我长期关注开发者体验、知识管理和小型产品的增长方式。工作之外，我会把读书、散步和做饭当作整理思路的方法。这个博客不是履历墙，而是一间持续打扫的工作室。
+            </p>
+          </div>
+        </section>
+
+        <section id="subscribe" class="subscribe" aria-labelledby="subscribe-title">
+          <div>
+            <h2 id="subscribe-title">把新文章寄到你的收件箱。</h2>
+            <p>
+              每周最多一封邮件，只发新文章和少量近况。没有弹窗，没有追踪脚本，也没有无意义的增长焦虑。
+            </p>
+          </div>
+          <a class="button primary" href="mailto:hello@example.com?subject=订阅林远的博客">
+            邮件订阅
+          </a>
+        </section>
+
+        <footer class="site-footer">
+          <span>© 2026 林远</span>
+          <span>写作、构建、复盘，然后继续生活。</span>
+        </footer>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      if (window.gsap) {
+        const tl = gsap.timeline({ paused: true });
+        tl.from(".brand", { opacity: 0, y: -12, duration: 0.35, ease: "power2.out" }, 0.15);
+        tl.from(".nav a", { opacity: 0, y: -10, duration: 0.28, stagger: 0.04, ease: "power1.out" }, 0.25);
+        tl.from(".hero-text > *", { opacity: 0, y: 26, duration: 0.58, stagger: 0.08, ease: "power3.out" }, 0.42);
+        tl.from(".portrait", { opacity: 0, x: 28, duration: 0.7, ease: "expo.out" }, 0.65);
+        tl.from(".post", { opacity: 0, y: 24, duration: 0.45, stagger: 0.08, ease: "power2.out" }, 2.1);
+        tl.from(".note", { opacity: 0, y: 16, duration: 0.36, stagger: 0.06, ease: "back.out(1.2)" }, 3.1);
+        tl.from(".about-band", { opacity: 0, y: 22, duration: 0.48, ease: "power2.out" }, 4.0);
+        tl.from(".subscribe", { opacity: 0, y: 18, duration: 0.42, ease: "power1.out" }, 4.7);
+        window.__timelines["personal-blog"] = tl;
+      } else {
+        window.__timelines["personal-blog"] = { duration: function () { return 12; } };
+      }
+    </script>
+  </body>
+</html>

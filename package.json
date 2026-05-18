@@ -1,0 +1,10 @@
+{
+  "name": "personal-blog-page",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A single-page personal blog with HyperFrames-compatible validation metadata.",
+  "scripts": {
+    "test:hyperframes": "hyperframes lint && hyperframes inspect --json",
+    "preview:hyperframes": "hyperframes preview --port 3017"
+  }
+}
